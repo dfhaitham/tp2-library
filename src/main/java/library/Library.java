@@ -1,5 +1,7 @@
 package library;
 
+import java.util.Locale;
+
 import java.time.LocalDate;
 import java.util.ArrayList;
 import java.util.HashMap;
@@ -93,5 +95,18 @@ public class Library {
             }
         }
         throw new IllegalStateException("Copy is not lent: " + inventoryNumber);
+    }
+    public List<Book> searchByTitle(String keyword) {
+        if (keyword == null) {
+            throw new IllegalArgumentException("Keyword cannot be null");
+        }
+        String k = keyword.toLowerCase(Locale.ROOT);
+        List<Book> result = new ArrayList<>();
+        for (Book book : books.values()) {
+            if (book.getTitle().toLowerCase(Locale.ROOT).contains(k)) {
+                result.add(book);
+            }
+        }
+        return result;
     }
 }

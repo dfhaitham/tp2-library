@@ -95,4 +95,41 @@ class LibraryTest {
         assertEquals(1, library.searchByTitle("ENGINEERING").size());
         assertTrue(library.searchByTitle("cooking").isEmpty());
     }
+
+    @Test
+    void newLoanIsOpen() {
+        Loan loan = library.lend("M-01", "C-001", DAY);
+
+        assertTrue(loan.isOpen());
+        assertEquals(DAY, loan.getStartDate());
+        assertEquals(DAY.plusDays(14), loan.getDueDate());
+    }
+
+    @Test
+    void returnedLoanIsLateIfReturnedAfterDueDate() {
+        Loan loan = library.lend("M-01", "C-001", DAY);
+
+        library.returnCopy("C-001", DAY.plusDays(15));
+
+        assertFalse(loan.isOpen());
+        assertTrue(loan.isLate(DAY));
+    }
+
+    @Test
+    void cannotAddCopyForUnknownBook() {
+        assertThrows(
+            IllegalArgumentException.class,
+            () -> library.addCopy("UNKNOWN-ISBN", "C-002")
+        );
+    }
+
+    @Test
+    void searchByTitleRejectsNullKeyword() {
+        assertThrows(
+            IllegalArgumentException.class,
+            () -> library.searchByTitle(null)
+        );
+    }
+
+
 }
